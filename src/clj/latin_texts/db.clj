@@ -172,6 +172,15 @@
           :where [:= :token_id (:tokens/next_token_id token)]})
     new-token-id))
 
+(defn insert-tokens-after [token-id wordforms]
+  (if (string? wordforms)
+    (insert-tokens-after token-id (clojure.string/split wordforms #" "))
+    (when-let [wordform (first wordforms)]
+      (insert-tokens-after
+       (insert-token-after token-id wordform)
+       (rest wordforms)
+       ))))
+
 (defn id->meaning* [meaning-or-meaning-id]
   (if (map? meaning-or-meaning-id)
     meaning-or-meaning-id
